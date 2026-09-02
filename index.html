@@ -78,6 +78,17 @@ body{
 }
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
+/* VISITOR BADGE */
+.visitor-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sky);border:1.5px solid rgba(2,132,199,.45);
+  background:rgba(2,132,199,.12);
+  border-radius:var(--rpill);padding:6px 18px;margin-bottom:1.25rem;margin-left:6px;
+  backdrop-filter:blur(10px);
+}
+.visitor-badge strong{color:#ffffff;font-size:12px;margin-left:2px}
+
 .hero h1{
   font-family:'Playfair Display',serif;
   font-size:clamp(2rem,5.5vw,3.5rem);
@@ -303,6 +314,7 @@ body{
   .rcard{padding:1rem 1.125rem}
   .obtn{margin-left:0;margin-top:6px}
   .ctop{flex-direction:column;gap:6px}
+  .visitor-badge{margin-left:0;margin-top:6px}
 }
 </style>
 </head>
@@ -317,6 +329,16 @@ body{
       <span class="live-dot"></span>
       "Eventually, you have to face them.”
     </div>
+    
+    <!-- BADGE TOTAL PENGUNJUNG PUBLIK -->
+    <div class="visitor-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      Pengunjung: <strong id="visitorCount">...</strong>
+    </div>
+
     <h1>Pencarian <span class="grad">Jurnal &amp; eBook</span><br>Internasional</h1>
     <p class="hero-sub">
       Membuka jendela melalui pencarian satu pintu,<br>
@@ -410,6 +432,20 @@ let selType = '', oaOnly = false;
     yt.innerHTML += `<option value="${y}">${y}</option>`;
   }
 })();
+
+// MENGAMBIL DAN MENAMBAH TOTAL PENGUNJUNG SECARA OTOMATIS
+async function loadVisitorCount() {
+  try {
+    const res = await fetch('https://api.counterapi.dev/v1/guritamencari_lochlicon2nd/visits/up');
+    const data = await res.json();
+    if (data && data.count !== undefined) {
+      document.getElementById('visitorCount').textContent = data.count.toLocaleString();
+    }
+  } catch (err) {
+    document.getElementById('visitorCount').textContent = '-';
+  }
+}
+loadVisitorCount();
 
 document.getElementById('typeChips').addEventListener('click', function(e){
   const b = e.target.closest('.chip[data-type]');
